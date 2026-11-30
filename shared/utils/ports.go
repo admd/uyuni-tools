@@ -70,6 +70,11 @@ var TftpPorts = []types.PortMap{
 	},
 }
 
+// RegistryPorts is the list of ports for the local container registry service.
+var RegistryPorts = []types.PortMap{
+	NewPortMap(5000),
+}
+
 const debugPortsStart = 8001
 const debugPortsEnd = 8003
 

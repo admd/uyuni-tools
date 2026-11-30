@@ -46,6 +46,12 @@ var UyuniServices = []types.UyuniService{
 		Description: L("Database"),
 		Replicas:    types.SingleMandatoryReplica,
 		Options:     []types.UyuniServiceOption{}},
+
+	{Name: "uyuni-registry",
+		Image:       RegistryImage,
+		Description: L("Container registry"),
+		Replicas:    types.SingleMandatoryReplica,
+		Options:     []types.UyuniServiceOption{}},
 }
 
 // ServerImage holds the flags to tune the server container image.
@@ -104,6 +110,19 @@ var PostgreSQLImage = types.ImageFlags{
 	Tag:  DefaultTag,
 	Registry: types.Registry{
 		Host: DefaultRegistry,
+	},
+	PullPolicy: DefaultPullPolicy,
+}
+
+// RegistryImage holds the flags to tune the local container registry image.
+//
+// Unlike the other Uyuni services, this image doesn't live under DefaultRegistry: both the
+// registry host and the tag are fixed, independent of the Uyuni server's own image/tag.
+var RegistryImage = types.ImageFlags{
+	Name: "suse/registry",
+	Tag:  "3.1",
+	Registry: types.Registry{
+		Host: "registry.suse.com",
 	},
 	PullPolicy: DefaultPullPolicy,
 }

@@ -1,0 +1,1 @@
+- Deploy a local container registry (registry.suse.com/suse/registry:3.1) on every server, for mirroring images to air-gapped systems

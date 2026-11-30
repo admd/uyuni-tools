@@ -24,6 +24,18 @@ var PgsqlRequiredVolumeMounts = []types.VolumeMount{
 	VarPgsqlDataVolumeMount,
 }
 
+// VarRegistryVolumeMount defines the /var/lib/docker-registry volume mount used by the local container registry.
+//
+// This must match registry.suse.com/suse/registry's own storage path, since that image has no
+// baked-in config.yml pointing elsewhere: content written anywhere else is lost on container
+// recreation (the service removes and recreates the container on every (re)start).
+var VarRegistryVolumeMount = types.VolumeMount{MountPath: "/var/lib/docker-registry", Name: "var-registry", Size: "50Gi"}
+
+// RegistryVolumeMounts represents volumes used by the local container registry.
+var RegistryVolumeMounts = []types.VolumeMount{
+	VarRegistryVolumeMount,
+}
+
 // CaCertVolumeMount represents volume for CA certificates.
 var CaCertVolumeMount = types.VolumeMount{MountPath: "/etc/pki/trust/anchors/", Name: "ca-cert"}
 

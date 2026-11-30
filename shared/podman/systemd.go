@@ -40,6 +40,9 @@ const SalineService = "uyuni-saline"
 // TFTPService is the name of the systemd service for the TFTP container.
 const TFTPService = "uyuni-tftp"
 
+// RegistryService is the name of the systemd service for the local container registry.
+const RegistryService = "uyuni-registry"
+
 // ProxyService is the name of the systemd service for the proxy.
 const ProxyService = "uyuni-proxy-pod"
 
